@@ -152,7 +152,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
           <p className="text-[11px] tracking-[0.22em] text-accent uppercase">Internal</p>
           <h1 className="font-cabinet-grotesk mt-2 text-3xl font-extrabold tracking-tight">Booking dashboard</h1>
           <p className="mt-2 text-sm text-muted">
-            From Nov: Mon–Fri 4/4/2 · Sat 3/3/2 · Sun 1/1. Afternoon 3:15–6:30. Storage: {bookingStorage}.
+            From 5 Dec: 9:30–1:00 × 4 · 3:15–6:30 × 4. Storage: {bookingStorage}.
           </p>
         </div>
         <button

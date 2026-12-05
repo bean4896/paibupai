@@ -2,21 +2,16 @@ export const BOOKING_EMAIL = process.env.BOOKING_EMAIL || 'paibupai.sg@gmail.com
 export const BOOKING_TZ = 'Asia/Singapore'
 
 export const NOVEMBER_SCHEDULE_FROM = '2026-11-01'
+export const TWO_SLOT_SCHEDULE_FROM = '2026-12-05'
 
 export const TIME_SLOTS = [
   { id: 'morning', label: '9:30 AM – 1:00 PM', capacity: 4 },
   { id: 'afternoon', label: '3:15 PM – 6:30 PM', capacity: 4 },
-  { id: 'evening', label: '6:30 PM – 9:00 PM', capacity: 2 },
 ] as const
-
-export type BookableSlot = {
-  id: BookableSlotId
-  label: string
-  capacity: number
-}
 
 /** Retired windows kept so existing bookings still parse and display. */
 export const LEGACY_SLOTS = [
+  { id: 'evening', label: '6:30 PM – 9:00 PM', capacity: 2 },
   { id: 'midday', label: '12:00 PM – 2:00 PM', capacity: 1 },
   { id: 'fullday', label: 'Full day', capacity: 2 },
 ] as const
@@ -25,6 +20,12 @@ export const ALL_SLOTS = [...TIME_SLOTS, ...LEGACY_SLOTS] as const
 
 export type BookableSlotId = (typeof TIME_SLOTS)[number]['id']
 export type SlotId = (typeof ALL_SLOTS)[number]['id']
+
+export type BookableSlot = {
+  id: SlotId
+  label: string
+  capacity: number
+}
 
 export const SLOT_IDS = ALL_SLOTS.map((slot) => slot.id)
 export const BOOKABLE_SLOT_IDS = TIME_SLOTS.map((slot) => slot.id)
@@ -84,9 +85,21 @@ export function usesNovemberSchedule(isoDate: string) {
   return isoDate >= NOVEMBER_SCHEDULE_FROM
 }
 
+export function usesTwoSlotSchedule(isoDate: string) {
+  return isoDate >= TWO_SLOT_SCHEDULE_FROM
+}
+
 export function slotsForDate(isoDate: string): BookableSlot[] {
   const morning = { id: 'morning' as const, label: '9:30 AM – 1:00 PM' }
+  const afternoonNov = { id: 'afternoon' as const, label: '3:15 PM – 6:30 PM' }
   const evening = { id: 'evening' as const, label: '6:30 PM – 9:00 PM' }
+
+  if (usesTwoSlotSchedule(isoDate)) {
+    return [
+      { ...morning, capacity: 4 },
+      { ...afternoonNov, capacity: 4 },
+    ]
+  }
 
   if (!usesNovemberSchedule(isoDate)) {
     return [
@@ -96,27 +109,26 @@ export function slotsForDate(isoDate: string): BookableSlot[] {
     ]
   }
 
-  const afternoon = { id: 'afternoon' as const, label: '3:15 PM – 6:30 PM' }
   const weekday = weekdayInSingapore(isoDate)
 
   if (weekday === 0) {
     return [
       { ...morning, capacity: 1 },
-      { ...afternoon, capacity: 1 },
+      { ...afternoonNov, capacity: 1 },
     ]
   }
 
   if (weekday === 6) {
     return [
       { ...morning, capacity: 3 },
-      { ...afternoon, capacity: 3 },
+      { ...afternoonNov, capacity: 3 },
       { ...evening, capacity: 2 },
     ]
   }
 
   return [
     { ...morning, capacity: 4 },
-    { ...afternoon, capacity: 4 },
+    { ...afternoonNov, capacity: 4 },
     { ...evening, capacity: 2 },
   ]
 }
@@ -127,7 +139,7 @@ export function getSlotForDate(isoDate: string, id: SlotId) {
   return getSlot(id)
 }
 
-export function isBookableOnDate(isoDate: string, value: string): value is BookableSlotId {
+export function isBookableOnDate(isoDate: string, value: string): value is SlotId {
   return slotsForDate(isoDate).some((slot) => slot.id === value)
 }
 
