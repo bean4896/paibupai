@@ -114,7 +114,7 @@ export default function FeaturedBrand() {
             </p>
 
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted md:text-base">
-              Lim Hock Chee is Managing Director and CEO of Sheng Siong Group — the person steering Singapore's
+              Lim Hock Chee is Managing Director and CEO of Sheng Siong Group — the person steering Singapore&apos;s
               supermarket chain, on camera as founder IP.
             </p>
 
@@ -152,7 +152,7 @@ export default function FeaturedBrand() {
               </div>
               <p className="mt-4 text-[11px] tracking-wide text-zinc-500 uppercase">Supermarket</p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                Sheng Siong's official IG account. Founded by the Lim Brothers in 1985, today we operate over 70
+                Sheng Siong&apos;s official IG account. Founded by the Lim Brothers in 1985, today we operate over 70
                 supermarkets in Singapore.
               </p>
             </div>
