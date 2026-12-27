@@ -8,7 +8,7 @@ import ServicePhoto, { photos } from './ServicePhoto'
 export default function FeaturedModules() {
   return (
     <>
-      <section className="scroll-mt-28 bg-charcoal py-20 text-cream md:py-28" id="founder-ip">
+      <section className="scroll-mt-28 bg-charcoal py-20 text-white md:py-28" id="founder-ip">
         <Container>
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
@@ -16,7 +16,7 @@ export default function FeaturedModules() {
               <h2 className="font-cabinet-grotesk mt-3 max-w-3xl text-3xl font-extrabold tracking-tight md:text-5xl">
                 FOUNDER IP
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/65 md:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
                 Positioning → Topic → Script & Filming → Persona → Series → Review. The founder on camera without the
                 performance. Content that works for the business.
               </p>
@@ -41,7 +41,7 @@ export default function FeaturedModules() {
                 className="rounded-2xl border border-white/8 bg-white/5 p-5"
               >
                 <p className="font-cabinet-grotesk text-sm font-bold tracking-wide text-accent">{step.name}</p>
-                <p className="mt-3 text-sm leading-relaxed text-cream/60">{step.copy}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/60">{step.copy}</p>
               </motion.article>
             ))}
           </div>
@@ -67,7 +67,7 @@ export default function FeaturedModules() {
                 {socialPlatforms.map((platform) => (
                   <span
                     key={platform}
-                    className="rounded-full border border-black/8 bg-white px-4 py-2 text-sm text-ink"
+                    className="rounded-full border border-white/8 bg-white/5 px-4 py-2 text-sm text-ink"
                   >
                     {platform}
                   </span>
@@ -103,7 +103,7 @@ export default function FeaturedModules() {
                 {signageItems.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-black/8 bg-white px-4 py-2 text-sm text-ink"
+                    className="rounded-full border border-white/8 bg-white/5 px-4 py-2 text-sm text-ink"
                   >
                     {item}
                   </span>
@@ -114,7 +114,7 @@ export default function FeaturedModules() {
         </Container>
       </section>
 
-      <section className="scroll-mt-28 bg-coffee py-20 text-cream md:py-28" id="live-academy">
+      <section className="scroll-mt-28 bg-coffee py-20 text-white md:py-28" id="live-academy">
         <Container>
           <Reveal>
             <p className="text-[11px] tracking-[0.22em] text-accent uppercase">Capability</p>
@@ -133,13 +133,13 @@ export default function FeaturedModules() {
               <ServicePhoto {...photos.camera} tight className="aspect-[16/10] rounded-none" sizes="(min-width: 1152px) 560px, 100vw" />
               <div className="p-8 md:p-10">
                 <h3 className="font-cabinet-grotesk text-2xl font-bold">Live streaming</h3>
-                <p className="mt-3 text-sm leading-relaxed text-cream/65">
+                <p className="mt-3 text-sm leading-relaxed text-white/65">
                   A live as a repeatable content system, not a one-day event. Product lives, brand lives, event lives —
                   then clips that feed the accounts.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {['Live planning', 'On-site execution', 'Product / brand / event', 'Live clips'].map((item) => (
-                    <span key={item} className="rounded-full border border-white/12 px-3 py-1.5 text-xs text-cream/80">
+                    <span key={item} className="rounded-full border border-white/12 px-3 py-1.5 text-xs text-white/80">
                       {item}
                     </span>
                   ))}
@@ -157,7 +157,7 @@ export default function FeaturedModules() {
               <ServicePhoto {...photos.lighting} tight className="aspect-[16/10] rounded-none" sizes="(min-width: 1152px) 560px, 100vw" />
               <div className="p-8 md:p-10">
                 <h3 className="font-cabinet-grotesk text-2xl font-bold">Training / Academy</h3>
-                <p className="mt-3 text-sm leading-relaxed text-cream/65">
+                <p className="mt-3 text-sm leading-relaxed text-white/65">
                   Leave content capability with the team, so the brand can keep producing on its own.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -168,7 +168,7 @@ export default function FeaturedModules() {
                     'Social media',
                     'In-house team',
                   ].map((item) => (
-                    <span key={item} className="rounded-full border border-white/12 px-3 py-1.5 text-xs text-cream/80">
+                    <span key={item} className="rounded-full border border-white/12 px-3 py-1.5 text-xs text-white/80">
                       {item}
                     </span>
                   ))}

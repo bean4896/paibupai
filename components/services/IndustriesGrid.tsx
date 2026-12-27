@@ -44,8 +44,8 @@ export default function IndustriesGrid() {
                 onClick={() => setActive(filter.id)}
                 className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs tracking-wide transition ${
                   isActive
-                    ? 'border-accent bg-white text-ink'
-                    : 'border-black/8 bg-white/60 text-muted hover:border-black/20'
+                    ? 'border-accent bg-white/5 text-ink'
+                    : 'border-white/8 bg-white/10 text-muted hover:border-white/20'
                 }`}
               >
                 {filter.name}
@@ -65,7 +65,7 @@ export default function IndustriesGrid() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 onClick={() => setActive(item.id === active ? 'all' : item.id)}
-                className="w-full overflow-hidden rounded-2xl border border-black/5 bg-white text-left transition hover:-translate-y-1 hover:border-accent/40"
+                className="w-full overflow-hidden rounded-2xl border border-white/5 bg-white/5 text-left transition hover:-translate-y-1 hover:border-accent/40"
               >
                 <ServicePhoto
                   {...(photoGallery[industries.findIndex((industry) => industry.id === item.id)] ?? photos.onset)}

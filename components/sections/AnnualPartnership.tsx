@@ -6,7 +6,7 @@ const included = ['Strategy', 'Content Planning', 'Shooting', 'Editing', 'Postin
 
 export default function AnnualPartnership() {
   return (
-    <section className="bg-coffee py-20 text-cream md:py-28">
+    <section className="bg-coffee py-20 text-white md:py-28">
       <Container>
         <Reveal>
           <p className="max-w-4xl font-cabinet-grotesk text-3xl font-extrabold tracking-tight md:text-5xl">
@@ -26,13 +26,13 @@ export default function AnnualPartnership() {
               {included.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/12 px-3 py-1.5 text-xs tracking-wide text-cream/80"
+                  className="rounded-full border border-white/12 px-3 py-1.5 text-xs tracking-wide text-white/80"
                 >
                   {item}
                 </span>
               ))}
             </div>
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-cream/60">
+            <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60">
               Commit to a 12-month content plan and enjoy 12 months of social media posting management
               at no additional service fee. This is a long-term partnership that binds strategy, production and account growth — not a promotion.
             </p>
@@ -40,7 +40,7 @@ export default function AnnualPartnership() {
           <div className="lg:col-span-5 lg:text-right">
             <a
               href="#book"
-              className="inline-flex items-center rounded-full border-2 border-accent px-6 py-3 text-sm font-medium tracking-wide text-cream transition hover:bg-accent hover:text-white"
+              className="inline-flex items-center rounded-full border-2 border-accent px-6 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-accent hover:text-white"
             >
               GET YOUR CONTENT PLAN
             </a>

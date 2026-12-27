@@ -53,7 +53,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .form-select,
 .form-checkbox,
 .form-radio {
-    @apply bg-white border border-gray-200 focus:border-blue-500;
+    @apply bg-white/5 border border-white/10 text-ink focus:border-accent;
 }
 
 .form-input,

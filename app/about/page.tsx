@@ -1,21 +1,16 @@
 export const metadata = {
   title: 'About - Paibupai',
   description:
-    'Paibupai is an in-house Singapore content team: directing, filming, editing and operations. Not outsourced. Five years, 300+ businesses.',
+    'Paibupai was founded in 2022 by Muxin. A Singapore in-house team making commercially useful short-form video — hits and business.',
 }
 
-import { AboutHero, BrandFilm, BrandStory, PackagesGuide, TeamGrid } from '@/components/about'
-import ServicesCta from '@/components/services/ServicesCta'
+import { AboutVerticals, FounderLetter } from '@/components/about'
 
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <BrandStory />
-      <BrandFilm />
-      <TeamGrid />
-      <PackagesGuide />
-      <ServicesCta />
+      <FounderLetter />
+      <AboutVerticals />
     </>
   )
 }

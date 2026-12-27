@@ -1,20 +1,24 @@
 export const metadata = {
   title: 'Our Work - Paibupai',
   description:
-    'Paibupai work and case studies: F&B, property, beauty, corporate, founder IP, events and lightboxes. Problem, plan, result.',
+    'Short-form video for business. 60,000 videos produced, 400+ local brand partners, 100+ personal brands. Singapore all-women advertising team.',
 }
 
-import { PortfolioHero, WorkGallery } from '@/components/portfolio'
-import CaseStudies from '@/components/sections/CaseStudies'
-import ServicesCta from '@/components/services/ServicesCta'
+import { ClientReviews, FeaturedBrand, NowFilming, PortfolioHero, PropertyHits, ViralHits } from '@/components/portfolio'
+import PartnerLogos from '@/components/sections/PartnerLogos'
+import WhoWeWorkWith from '@/components/sections/WhoWeWorkWith'
 
 export default function PortfolioPage() {
   return (
     <>
       <PortfolioHero />
-      <WorkGallery />
-      <CaseStudies />
-      <ServicesCta />
+      <NowFilming />
+      <WhoWeWorkWith />
+      <PartnerLogos />
+      <FeaturedBrand />
+      <ViralHits />
+      <PropertyHits />
+      <ClientReviews />
     </>
   )
 }

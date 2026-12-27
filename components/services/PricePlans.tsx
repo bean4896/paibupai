@@ -43,8 +43,8 @@ export default function PricePlans() {
                 onClick={() => setActive(category.id)}
                 className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs tracking-wide transition ${
                   isActive
-                    ? 'border-accent bg-white text-ink'
-                    : 'border-black/8 bg-white/60 text-muted hover:border-black/20'
+                    ? 'border-accent bg-white/5 text-ink'
+                    : 'border-white/8 bg-white/10 text-muted hover:border-white/20'
                 }`}
               >
                 {category.label}
@@ -68,10 +68,10 @@ export default function PricePlans() {
                   exit={{ opacity: 0, y: 8 }}
                   className={`flex flex-col rounded-2xl border p-6 ${
                     featured
-                      ? 'border-white/8 bg-coffee text-cream'
+                      ? 'border-white/8 bg-coffee text-white'
                       : popular
-                        ? 'border-2 border-accent bg-white text-ink'
-                        : 'border-black/5 bg-white text-ink'
+                        ? 'border-2 border-accent bg-white/5 text-ink'
+                        : 'border-white/5 bg-white/5 text-ink'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -95,18 +95,18 @@ export default function PricePlans() {
                   <h3 className="font-cabinet-grotesk mt-3 text-lg font-bold">{plan.name}</h3>
                   <p className="mt-4 font-cabinet-grotesk text-3xl font-extrabold tracking-tight">
                     {plan.price}
-                    <span className={`ml-1.5 text-sm font-medium ${featured ? 'text-cream/50' : 'text-muted'}`}>
+                    <span className={`ml-1.5 text-sm font-medium ${featured ? 'text-white/50' : 'text-muted'}`}>
                       {plan.period}
                     </span>
                   </p>
-                  <p className={`mt-3 text-sm leading-relaxed ${featured ? 'text-cream/65' : 'text-muted'}`}>
+                  <p className={`mt-3 text-sm leading-relaxed ${featured ? 'text-white/65' : 'text-muted'}`}>
                     {plan.blurb}
                   </p>
                   <ul className="mt-5 grow space-y-2">
                     {plan.includes.map((line) => (
                       <li key={line} className="flex items-start gap-2 text-sm">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span className={featured ? 'text-cream/80' : 'text-ink/80'}>{line}</span>
+                        <span className={featured ? 'text-white/80' : 'text-ink/80'}>{line}</span>
                       </li>
                     ))}
                   </ul>
@@ -114,7 +114,7 @@ export default function PricePlans() {
                     href="/#book"
                     className={`mt-8 inline-flex items-center justify-center rounded-full border-2 px-4 py-2.5 text-xs font-medium tracking-wide transition ${
                       featured
-                        ? 'border-accent text-cream hover:bg-accent hover:text-white'
+                        ? 'border-accent text-white hover:bg-accent hover:text-white'
                         : 'border-accent text-ink hover:bg-accent hover:text-white'
                     }`}
                   >

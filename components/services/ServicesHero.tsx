@@ -34,7 +34,7 @@ export default function ServicesHero() {
                 <a
                   key={jump.href}
                   href={jump.href}
-                  className="rounded-full border border-black/8 bg-white px-3.5 py-1.5 text-xs tracking-wide text-ink transition hover:border-accent/50"
+                  className="rounded-full border border-white/8 bg-white/5 px-3.5 py-1.5 text-xs tracking-wide text-ink transition hover:border-accent/50"
                 >
                   {jump.label}
                 </a>

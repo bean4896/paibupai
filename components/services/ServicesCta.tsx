@@ -10,7 +10,7 @@ export default function ServicesCta() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <h2 className="font-cabinet-grotesk max-w-4xl text-3xl font-extrabold tracking-tight text-coffee md:text-5xl">
+            <h2 className="font-cabinet-grotesk max-w-4xl text-3xl font-extrabold tracking-tight text-ink md:text-5xl">
               TELL US THE BRAND. WE&apos;LL TELL YOU WHAT TO BUY.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
@@ -18,11 +18,11 @@ export default function ServicesCta() {
             </p>
             <Link
               href="/#book"
-              className="mt-10 inline-flex items-center gap-2.5 rounded-full border-2 border-accent bg-coffee px-6 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-cream uppercase transition hover:bg-coffee-soft"
+              className="mt-10 inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-white uppercase shadow-[0_0_24px_rgba(255,87,34,0.35)] transition hover:bg-[#ff6a3c]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
               Book Us
-              <span aria-hidden="true" className="text-accent">
+              <span aria-hidden="true">
                 →
               </span>
             </Link>

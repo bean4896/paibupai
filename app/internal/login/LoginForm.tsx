@@ -29,7 +29,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-black/5 bg-white p-8">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-white/5 bg-white/5 p-8">
       {!configured ? (
         <p className="text-sm leading-relaxed text-muted">
           Set <code className="text-ink">INTERNAL_PASSWORD</code> in the environment, then reload this page.
@@ -46,7 +46,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
         value={password}
         onChange={(event) => setPassword(event.target.value)}
         disabled={!configured || pending}
-        className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm text-ink outline-none focus:border-accent"
+        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-ink outline-none focus:border-accent"
       />
 
       {error ? <p className="mt-4 text-sm text-accent">{error}</p> : null}
@@ -54,7 +54,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
       <button
         type="submit"
         disabled={!configured || pending || !password}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-full border-2 border-accent bg-coffee px-6 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-cream uppercase transition hover:bg-coffee-soft disabled:opacity-50"
+        className="mt-6 inline-flex w-full items-center justify-center rounded-full border-2 border-accent bg-coffee px-6 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-white uppercase transition hover:bg-coffee-soft disabled:opacity-50"
       >
         {pending ? 'Signing in…' : 'Sign in'}
       </button>

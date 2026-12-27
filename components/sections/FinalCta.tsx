@@ -8,7 +8,7 @@ export default function FinalCta() {
     <section className="scroll-mt-28 bg-cream py-20 md:py-28" id="book">
       <Container>
         <Reveal>
-          <h2 className="font-cabinet-grotesk max-w-4xl text-3xl font-extrabold tracking-tight text-coffee md:text-5xl">
+          <h2 className="font-cabinet-grotesk max-w-4xl text-3xl font-extrabold tracking-tight text-ink md:text-5xl">
             YOUR BUSINESS DESERVES TO BE SEEN.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">

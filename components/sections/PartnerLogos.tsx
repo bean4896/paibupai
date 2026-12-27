@@ -30,7 +30,9 @@ function LogoTile({ logo }: { logo: PartnerLogo }) {
   return (
     <div
       className={`flex shrink-0 items-center justify-center ${
-        plate ? 'overflow-hidden rounded-xl bg-white shadow-[0_1px_0_rgba(28,24,22,0.04)]' : ''
+        plate
+          ? 'overflow-hidden rounded-xl bg-white'
+          : 'overflow-hidden rounded-xl bg-white px-2'
       }`}
       style={{ width, height: TILE_H }}
     >

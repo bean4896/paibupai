@@ -16,7 +16,7 @@ const scopes = [
 
 export default function StrategyCore() {
   return (
-    <section className="bg-charcoal py-20 text-cream md:py-28" id="strategy">
+    <section className="bg-charcoal py-20 text-white md:py-28" id="strategy">
       <Container>
         <Reveal>
           <h2 className="font-cabinet-grotesk max-w-4xl text-4xl font-extrabold tracking-tight md:text-6xl">
@@ -30,21 +30,21 @@ export default function StrategyCore() {
               <span className="font-cabinet-grotesk absolute top-0 left-0 text-5xl leading-none text-accent">
                 “
               </span>
-              <p className="text-xl leading-relaxed text-cream md:text-2xl">
+              <p className="text-xl leading-relaxed text-white md:text-2xl">
                 Before we pick up the phone, we get clear on who you are, who your customers are, what to shoot, and why anyone should watch.
               </p>
             </blockquote>
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-cream/50">
+            <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/50">
               Paibupai is not a team that just shows up and presses record. We align brand, audience and content direction before directing, shooting and publishing. Content without strategy is just more expensive noise.
             </p>
           </div>
           <div className="lg:col-span-5">
-            <p className="mb-4 text-[11px] tracking-[0.22em] text-cream/40 uppercase">Strategy Scope</p>
+            <p className="mb-4 text-[11px] tracking-[0.22em] text-white/40 uppercase">Strategy Scope</p>
             <div className="flex flex-wrap gap-2">
               {scopes.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-cream/80"
+                  className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-white/80"
                 >
                   {item}
                 </span>

@@ -10,10 +10,13 @@ function homeHash(isHomePage: boolean, hash: string) {
 }
 
 const desktopNavLinkClass =
-  'font-cabinet-grotesk text-[12px] font-bold tracking-[0.16em] text-[#1C1816] uppercase transition hover:text-[#FF5722] md:text-[13px]'
+  'font-cabinet-grotesk text-[12px] font-bold tracking-[0.16em] text-white uppercase transition hover:text-[#FF5722] md:text-[13px]'
 
 const mobileNavLinkClass =
-  'font-cabinet-grotesk text-[15px] font-bold tracking-[0.18em] text-[#1C1816] uppercase transition hover:text-[#FF5722]'
+  'font-cabinet-grotesk text-[15px] font-bold tracking-[0.18em] text-white uppercase transition hover:text-[#FF5722]'
+
+const bookClass =
+  'group inline-flex items-center gap-2.5 rounded-full bg-[#FF5722] px-4 py-2.5 font-cabinet-grotesk text-[12px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_0_24px_rgba(255,87,34,0.35)] transition duration-200 hover:bg-[#ff6a3c] sm:px-5 md:text-[13px]'
 
 export default function Header() {
   const pathname = usePathname()
@@ -21,7 +24,8 @@ export default function Header() {
   const isServicesPage = pathname.startsWith('/services')
   const isAboutPage = pathname.startsWith('/about')
   const isWorkPage = pathname.startsWith('/portfolio')
-  const stickyHeader = isHomePage || isServicesPage || isAboutPage || isWorkPage
+  const isBlogPage = pathname.startsWith('/blog')
+  const stickyHeader = isHomePage || isServicesPage || isAboutPage || isWorkPage || isBlogPage
   const menuRef = useRef<HTMLDetailsElement>(null)
 
   const closeMenu = () => {
@@ -52,8 +56,8 @@ export default function Header() {
     <header
       className={
         stickyHeader
-          ? 'sticky top-0 z-30 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md'
-          : 'absolute top-0 z-30 w-full has-[[open]]:border-b has-[[open]]:border-gray-100 has-[[open]]:bg-white'
+          ? 'sticky top-0 z-30 w-full border-b border-white/10 bg-[#050505]/90 backdrop-blur-md'
+          : 'absolute top-0 z-30 w-full has-[[open]]:border-b has-[[open]]:border-white/10 has-[[open]]:bg-[#050505]'
       }
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -73,12 +77,6 @@ export default function Header() {
 
           <nav className="hidden items-center gap-4 sm:gap-6 md:flex md:gap-8">
             <Link
-              href="/services"
-              className={`${desktopNavLinkClass} ${isServicesPage ? 'text-[#FF5722]' : ''}`}
-            >
-              Our Service
-            </Link>
-            <Link
               href="/portfolio"
               className={`${desktopNavLinkClass} ${isWorkPage ? 'text-[#FF5722]' : ''}`}
             >
@@ -90,16 +88,16 @@ export default function Header() {
             >
               About
             </Link>
-            <a href={homeHash(isHomePage, '#clients')} className={desktopNavLinkClass}>
-              Our Client
-            </a>
-            <a
-              href={homeHash(isHomePage, '#book')}
-              className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#FF5722] bg-[#1C1816] px-4 py-2.5 font-cabinet-grotesk text-[12px] font-bold tracking-[0.16em] text-[#FAF9F6] uppercase shadow-[0_8px_20px_rgba(28,24,22,0.18)] transition duration-200 hover:bg-[#2A2421] sm:px-5 md:text-[13px]"
+            <Link
+              href="/blog"
+              className={`${desktopNavLinkClass} ${isBlogPage ? 'text-[#FF5722]' : ''}`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5722] transition-transform duration-200 group-hover:scale-125" />
+              Blog
+            </Link>
+            <a href={homeHash(isHomePage, '#book')} className={bookClass}>
+              <span className="h-1.5 w-1.5 rounded-full bg-white transition-transform duration-200 group-hover:scale-125" />
               Book Us
-              <span aria-hidden="true" className="text-[#FF5722] transition-transform duration-200 group-hover:translate-x-0.5">
+              <span aria-hidden="true" className="text-white transition-transform duration-200 group-hover:translate-x-0.5">
                 →
               </span>
             </a>
@@ -110,21 +108,14 @@ export default function Header() {
               className="relative flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
             >
-              <span className="absolute h-[1.5px] w-5 bg-[#1C1816] transition duration-200 -translate-y-1.5 group-open:translate-y-0 group-open:rotate-45" />
-              <span className="absolute h-[1.5px] w-5 bg-[#1C1816] transition duration-200 group-open:opacity-0" />
-              <span className="absolute h-[1.5px] w-5 bg-[#1C1816] transition duration-200 translate-y-1.5 group-open:translate-y-0 group-open:-rotate-45" />
+              <span className="absolute h-[1.5px] w-5 bg-white transition duration-200 -translate-y-1.5 group-open:translate-y-0 group-open:rotate-45" />
+              <span className="absolute h-[1.5px] w-5 bg-white transition duration-200 group-open:opacity-0" />
+              <span className="absolute h-[1.5px] w-5 bg-white transition duration-200 translate-y-1.5 group-open:translate-y-0 group-open:-rotate-45" />
             </summary>
 
-            <div className="fixed top-16 right-0 bottom-0 left-0 z-20 bg-[#1C1816]/40" onClick={closeMenu} />
-            <nav className="fixed top-16 right-0 left-0 z-30 border-b border-gray-100 bg-white">
+            <div className="fixed top-16 right-0 bottom-0 left-0 z-20 bg-black/50" onClick={closeMenu} />
+            <nav className="fixed top-16 right-0 left-0 z-30 border-b border-white/10 bg-[#050505]">
               <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8">
-                <Link
-                  href="/services"
-                  className={`${mobileNavLinkClass} ${isServicesPage ? 'text-[#FF5722]' : ''}`}
-                  onClick={closeMenu}
-                >
-                  Our Service
-                </Link>
                 <Link
                   href="/portfolio"
                   className={`${mobileNavLinkClass} ${isWorkPage ? 'text-[#FF5722]' : ''}`}
@@ -139,21 +130,21 @@ export default function Header() {
                 >
                   About
                 </Link>
-                <a
-                  href={homeHash(isHomePage, '#clients')}
-                  className={mobileNavLinkClass}
+                <Link
+                  href="/blog"
+                  className={`${mobileNavLinkClass} ${isBlogPage ? 'text-[#FF5722]' : ''}`}
                   onClick={closeMenu}
                 >
-                  Our Client
-                </a>
+                  Blog
+                </Link>
                 <a
                   href={homeHash(isHomePage, '#book')}
-                  className="inline-flex w-fit items-center gap-2.5 rounded-full border-2 border-[#FF5722] bg-[#1C1816] px-5 py-3 font-cabinet-grotesk text-[13px] font-bold tracking-[0.16em] text-[#FAF9F6] uppercase"
+                  className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#FF5722] px-5 py-3 font-cabinet-grotesk text-[13px] font-bold tracking-[0.16em] text-white uppercase"
                   onClick={closeMenu}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF5722]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   Book Us
-                  <span aria-hidden="true" className="text-[#FF5722]">
+                  <span aria-hidden="true" className="text-white">
                     →
                   </span>
                 </a>

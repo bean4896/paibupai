@@ -88,7 +88,7 @@ export default function Workflow() {
               whileHover={{ y: -6 }}
               className="group relative w-56 shrink-0 px-2 md:w-[30%] lg:w-auto lg:flex-1"
             >
-              <div className="rounded-2xl border border-black/5 bg-white p-5 transition-colors group-hover:border-accent/40">
+              <div className="rounded-2xl border border-white/5 bg-white/5 p-5 transition-colors group-hover:border-accent/40">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 text-accent">
                     <WorkflowIcon id={step.id} />

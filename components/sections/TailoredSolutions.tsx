@@ -36,11 +36,11 @@ export default function TailoredSolutions() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="rounded-2xl bg-coffee p-8 text-cream md:p-10"
+            className="rounded-2xl bg-coffee p-8 text-white md:p-10"
           >
             <p className="text-[11px] tracking-[0.22em] text-accent uppercase">Custom Strategy</p>
             <h3 className="font-cabinet-grotesk mt-3 text-2xl font-bold">Made for this brand</h3>
-            <p className="mt-3 text-sm leading-relaxed text-cream/65">
+            <p className="mt-3 text-sm leading-relaxed text-white/65">
               Diagnose first, then shoot. Every piece of content should answer: what does this do for your customer, your product, and your next move?
             </p>
             <ul className="mt-8 space-y-3">
@@ -58,7 +58,7 @@ export default function TailoredSolutions() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="rounded-2xl border border-black/5 bg-white p-8 md:p-10"
+            className="rounded-2xl border border-white/5 bg-white/5 p-8 md:p-10"
           >
             <p className="text-[11px] tracking-[0.22em] text-muted uppercase">One-size-fits-all</p>
             <h3 className="font-cabinet-grotesk mt-3 text-2xl font-bold text-ink/35 line-through decoration-black/20">

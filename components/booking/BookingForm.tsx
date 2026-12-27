@@ -36,9 +36,9 @@ const serviceInterests = [
 ]
 
 const fieldClass =
-  'w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/50 hover:border-black/20 focus:border-accent focus:ring-2 focus:ring-accent/15'
+  'w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/50 hover:border-white/30 focus:border-accent focus:ring-2 focus:ring-accent/15'
 const selectClass =
-  'w-full cursor-pointer rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition hover:border-black/20 focus:border-accent focus:ring-2 focus:ring-accent/15'
+  'w-full cursor-pointer rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-ink outline-none transition hover:border-white/30 focus:border-accent focus:ring-2 focus:ring-accent/15'
 const labelClass = 'mb-2 block text-[11px] tracking-[0.14em] uppercase text-muted'
 
 type SlotState = {
@@ -221,7 +221,7 @@ export default function BookingForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-3xl border border-black/5 bg-white p-6 shadow-[0_16px_48px_rgba(28,24,22,0.06)] md:p-10"
+      className="space-y-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -261,7 +261,7 @@ export default function BookingForm() {
                 className={`rounded-xl border px-4 py-3 text-left text-sm font-medium transition ${
                   selected
                     ? 'border-accent bg-accent text-white shadow-[0_8px_20px_rgba(255,87,34,0.22)]'
-                    : 'border-accent/50 bg-white text-ink hover:border-accent'
+                    : 'border-white/20 bg-white/10 text-ink hover:border-accent'
                 }`}
               >
                 {option.label}
@@ -276,7 +276,7 @@ export default function BookingForm() {
           <label htmlFor="cta-client-code" className={labelClass}>
             Client code
           </label>
-          <div className="flex overflow-hidden rounded-xl border border-accent/50 bg-white transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
+          <div className="flex overflow-hidden rounded-xl border border-white/20 bg-white/10 transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
             <div className="flex border-r border-accent/30">
               {(['P', 'IP'] as const).map((prefix) => {
                 const selected = codePrefix === prefix
@@ -306,7 +306,7 @@ export default function BookingForm() {
               className="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-sm text-ink outline-none placeholder:text-muted/50"
             />
             {formattedCode ? (
-              <span className="flex items-center pr-4 font-cabinet-grotesk text-sm font-bold tracking-wide text-coffee">
+              <span className="flex items-center pr-4 font-cabinet-grotesk text-sm font-bold tracking-wide text-ink">
                 {formattedCode}
               </span>
             ) : null}
@@ -349,7 +349,7 @@ export default function BookingForm() {
 
       <div>
         <p className={labelClass}>Preferred date</p>
-        <div className="max-w-xl rounded-2xl border border-black/5 bg-warm p-4 md:p-5">
+        <div className="max-w-xl rounded-2xl border border-white/15 bg-white/[0.04] p-4 md:p-5">
           <div className="mb-3 flex items-center justify-between">
             <button
               type="button"
@@ -361,12 +361,12 @@ export default function BookingForm() {
                 )
               }
               disabled={!canGoPrev}
-              className="rounded-full px-3 py-1 text-sm text-ink transition hover:bg-white disabled:opacity-30"
+              className="rounded-full px-3 py-1 text-sm text-ink transition hover:bg-white/10 disabled:opacity-30"
               aria-label="Previous month"
             >
               ←
             </button>
-            <p className="font-cabinet-grotesk text-sm font-bold tracking-wide text-coffee">
+            <p className="font-cabinet-grotesk text-sm font-bold tracking-wide text-ink">
               {monthLabel(monthCursor.year, monthCursor.month)}
             </p>
             <button
@@ -378,7 +378,7 @@ export default function BookingForm() {
                     : { year: current.year, month: current.month + 1 },
                 )
               }
-              className="rounded-full px-3 py-1 text-sm text-ink transition hover:bg-white"
+              className="rounded-full px-3 py-1 text-sm text-ink transition hover:bg-white/10"
               aria-label="Next month"
             >
               →
@@ -409,8 +409,8 @@ export default function BookingForm() {
                     selected
                       ? 'bg-accent font-semibold text-white'
                       : disabled
-                        ? 'cursor-not-allowed text-coffee/25'
-                        : 'cursor-pointer text-ink hover:bg-white'
+                        ? 'cursor-not-allowed text-ink/25'
+                        : 'cursor-pointer text-ink hover:bg-white/10'
                   }`}
                 >
                   {cell.day}
@@ -446,8 +446,8 @@ export default function BookingForm() {
                     selected
                       ? 'border-accent bg-accent text-white shadow-[0_8px_20px_rgba(255,87,34,0.18)]'
                       : full
-                        ? 'cursor-not-allowed border-accent/20 bg-warm text-coffee/30'
-                        : 'cursor-pointer border-accent/50 bg-white text-ink hover:border-accent'
+                        ? 'cursor-not-allowed border-accent/20 bg-warm text-ink/30'
+                        : 'cursor-pointer border-white/20 bg-white/10 text-ink hover:border-accent'
                   }`}
                 >
                   {slot.label}
@@ -476,7 +476,7 @@ export default function BookingForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-2 inline-flex items-center gap-2.5 rounded-full border-2 border-accent bg-coffee px-7 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-cream uppercase transition hover:bg-coffee-soft disabled:opacity-60"
+        className="mt-2 inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-white uppercase shadow-[0_0_24px_rgba(255,87,34,0.35)] transition hover:bg-[#ff6a3c] disabled:opacity-60"
       >
         {submitting ? 'SENDING…' : 'GET YOUR CONTENT PLAN'}
       </button>
@@ -485,7 +485,7 @@ export default function BookingForm() {
     <Dialog open={Boolean(success)} onClose={() => setSuccess(null)} className="relative z-50">
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel className="w-full max-w-md rounded-3xl bg-[#FAF9F6] p-8 text-[#2C2825] shadow-2xl">
+        <DialogPanel className="w-full max-w-md rounded-3xl border border-white/10 bg-[#141414] p-8 text-ink shadow-2xl">
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5722] text-white">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M5 12.5 9.5 17 19 7" />
@@ -494,10 +494,10 @@ export default function BookingForm() {
           <DialogTitle className="font-cabinet-grotesk text-2xl font-extrabold tracking-tight">
             Booking received
           </DialogTitle>
-          <p className="mt-3 text-sm leading-relaxed text-[#8A847C]">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             {success ? `${formatLongDate(success.date)} · ${success.slot}` : ''}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-[#8A847C]">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             We&apos;ll follow up based on your business type and needs. You can also message us on WhatsApp with this booking.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -527,7 +527,7 @@ export default function BookingForm() {
             <button
               type="button"
               onClick={() => setSuccess(null)}
-              className="inline-flex rounded-full border-2 border-accent bg-[#1C1816] px-6 py-2.5 text-sm font-medium tracking-wide text-[#FAF9F6]"
+              className="inline-flex rounded-full border border-white/15 px-6 py-2.5 text-sm font-medium tracking-wide text-white hover:border-accent"
             >
               Close
             </button>

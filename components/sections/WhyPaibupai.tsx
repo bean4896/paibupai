@@ -6,7 +6,7 @@ import Reveal, { Container } from './Reveal'
 
 export default function WhyPaibupai() {
   return (
-    <section className="bg-charcoal py-20 text-cream md:py-28">
+    <section className="bg-charcoal py-20 text-white md:py-28">
       <Container>
         <Reveal>
           <h2 className="font-cabinet-grotesk text-3xl font-extrabold tracking-tight md:text-5xl">
@@ -27,8 +27,8 @@ export default function WhyPaibupai() {
               className="rounded-2xl border border-white/8 bg-white/5 p-5"
             >
               <p className="font-cabinet-grotesk text-xs tracking-[0.16em] text-accent">{item.title}</p>
-              <h3 className="mt-3 text-sm font-semibold leading-snug text-cream">{item.subtitle}</h3>
-              <p className="mt-3 text-xs leading-relaxed text-cream/55">{item.copy}</p>
+              <h3 className="mt-3 text-sm font-semibold leading-snug text-white">{item.subtitle}</h3>
+              <p className="mt-3 text-xs leading-relaxed text-white/55">{item.copy}</p>
             </motion.article>
           ))}
         </div>

@@ -29,7 +29,7 @@ export default function ServicesMatrix() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: index * 0.06 }}
                 whileHover={{ y: -4 }}
-                className={`group rounded-2xl border border-black/5 bg-white p-6 md:p-8 ${
+                className={`group rounded-2xl border border-white/5 bg-white/5 p-6 md:p-8 ${
                   wide ? 'xl:col-span-3' : 'xl:col-span-2'
                 }`}
               >
@@ -37,7 +37,7 @@ export default function ServicesMatrix() {
                   <span className="font-cabinet-grotesk text-sm tracking-[0.2em] text-accent">
                     {service.number}
                   </span>
-                  <span className="h-px flex-1 translate-y-2 bg-black/5 transition-colors group-hover:bg-accent/40" />
+                  <span className="h-px flex-1 translate-y-2 bg-white/10 transition-colors group-hover:bg-accent/40" />
                 </div>
                 <h3 className="font-cabinet-grotesk text-xl font-bold text-ink md:text-2xl">
                   {service.name}
@@ -52,7 +52,7 @@ export default function ServicesMatrix() {
                     {service.platforms.map((platform) => (
                       <span
                         key={platform}
-                        className="rounded-full border border-black/8 bg-warm px-2.5 py-1 text-[11px] tracking-wide text-ink"
+                        className="rounded-full border border-white/8 bg-warm px-2.5 py-1 text-[11px] tracking-wide text-ink"
                       >
                         {platform}
                       </span>

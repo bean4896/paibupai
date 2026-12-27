@@ -25,7 +25,7 @@ export default function VideoShowcase() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: index * 0.06 }}
-              className="group overflow-hidden rounded-2xl border border-black/5 bg-coffee text-cream"
+              className="group overflow-hidden rounded-2xl border border-white/5 bg-coffee text-white"
             >
               <div className="relative aspect-[9/16]">
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,24,22,0.15)_0%,rgba(18,18,18,0.72)_100%)]" />
@@ -36,7 +36,7 @@ export default function VideoShowcase() {
                     </svg>
                   </span>
                   <p className="mt-4 font-cabinet-grotesk text-sm font-bold tracking-wide md:text-base">{reel.title}</p>
-                  <p className="mt-2 hidden max-w-[16ch] text-[11px] leading-relaxed text-cream/55 sm:block">{reel.copy}</p>
+                  <p className="mt-2 hidden max-w-[16ch] text-[11px] leading-relaxed text-white/55 sm:block">{reel.copy}</p>
                   <p className="mt-3 text-[10px] tracking-[0.16em] text-accent uppercase">Coming soon</p>
                 </div>
               </div>

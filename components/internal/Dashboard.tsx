@@ -157,7 +157,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
         <button
           type="button"
           onClick={signOut}
-          className="rounded-full border border-black/10 px-4 py-2 text-xs tracking-wide text-ink hover:border-accent/50"
+          className="rounded-full border border-white/10 px-4 py-2 text-xs tracking-wide text-ink hover:border-accent/50"
         >
           Sign out
         </button>
@@ -167,15 +167,15 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
       {message ? <p className="mt-6 text-sm text-ink">{message}</p> : null}
 
       <section className="mt-8 grid gap-3 sm:grid-cols-3">
-        <article className="rounded-2xl border border-black/5 bg-white p-5">
+        <article className="rounded-2xl border border-white/5 bg-white/5 p-5">
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">All bookings</p>
           <p className="font-cabinet-grotesk mt-2 text-3xl font-extrabold">{rows.length}</p>
         </article>
-        <article className="rounded-2xl border border-black/5 bg-white p-5">
+        <article className="rounded-2xl border border-white/5 bg-white/5 p-5">
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Upcoming</p>
           <p className="font-cabinet-grotesk mt-2 text-3xl font-extrabold">{upcomingCount}</p>
         </article>
-        <article className="rounded-2xl border border-black/5 bg-white p-5">
+        <article className="rounded-2xl border border-white/5 bg-white/5 p-5">
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Today</p>
           <p className="font-cabinet-grotesk mt-2 text-3xl font-extrabold">{todayCount}</p>
         </article>
@@ -196,8 +196,8 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                   setDateFilter(date)
                   setRange('all')
                 }}
-                className={`rounded-2xl border bg-white p-4 text-left transition ${
-                  dateFilter === date ? 'border-accent' : 'border-black/5 hover:border-black/15'
+                className={`rounded-2xl border bg-white/5 p-4 text-left transition ${
+                  dateFilter === date ? 'border-accent' : 'border-white/5 hover:border-white/15'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -242,7 +242,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
               type="button"
               onClick={() => setRange('upcoming')}
               className={`rounded-full border px-3 py-2 text-xs tracking-wide ${
-                range === 'upcoming' ? 'border-accent bg-accent/10 text-ink' : 'border-black/10 text-muted'
+                range === 'upcoming' ? 'border-accent bg-accent/10 text-ink' : 'border-white/10 text-muted'
               }`}
             >
               Upcoming
@@ -251,7 +251,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
               type="button"
               onClick={() => setRange('all')}
               className={`rounded-full border px-3 py-2 text-xs tracking-wide ${
-                range === 'all' ? 'border-accent bg-accent/10 text-ink' : 'border-black/10 text-muted'
+                range === 'all' ? 'border-accent bg-accent/10 text-ink' : 'border-white/10 text-muted'
               }`}
             >
               All
@@ -263,19 +263,19 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
             placeholder="Search name, phone, code, remark"
           />
           <input
             type="date"
             value={dateFilter}
             onChange={(event) => setDateFilter(event.target.value)}
-            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
           />
           <select
             value={slotFilter}
             onChange={(event) => setSlotFilter(event.target.value)}
-            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
           >
             <option value="">All slots</option>
             {TIME_SLOTS.map((slot) => (
@@ -301,9 +301,9 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
         ) : null}
 
         {filteredBookings.length === 0 ? (
-          <p className="mt-6 rounded-2xl border border-black/5 bg-white p-6 text-sm text-muted">No bookings in this view.</p>
+          <p className="mt-6 rounded-2xl border border-white/5 bg-white/5 p-6 text-sm text-muted">No bookings in this view.</p>
         ) : (
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-black/5 bg-white">
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-white/5">
             <table className="min-w-[960px] w-full text-left text-sm">
               <thead className="bg-warm text-[11px] tracking-[0.14em] text-muted uppercase">
                 <tr>
@@ -320,7 +320,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
               </thead>
               <tbody>
                 {filteredBookings.map((booking) => (
-                  <tr key={booking.id} className="border-t border-black/5 align-top">
+                  <tr key={booking.id} className="border-t border-white/5 align-top">
                     <td className="px-4 py-3">
                       <div className="font-medium">{booking.date}</div>
                       <div className="text-muted">{slotLabel(booking.slotId)}</div>
@@ -365,7 +365,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
               type="button"
               disabled={slides.length >= MAX_BANNERS}
               onClick={() => setSlides((current) => [...current, emptyBanner(current.length + 1)])}
-              className="rounded-full border border-black/10 px-4 py-2 text-xs tracking-wide disabled:opacity-40"
+              className="rounded-full border border-white/10 px-4 py-2 text-xs tracking-wide disabled:opacity-40"
             >
               Add slide
             </button>
@@ -373,7 +373,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
               type="button"
               onClick={saveBanners}
               disabled={saving}
-              className="rounded-full border-2 border-accent bg-coffee px-4 py-2 text-xs font-bold tracking-wide text-cream uppercase disabled:opacity-50"
+              className="rounded-full border-2 border-accent bg-coffee px-4 py-2 text-xs font-bold tracking-wide text-white uppercase disabled:opacity-50"
             >
               {saving ? 'Saving…' : 'Save banners'}
             </button>
@@ -382,7 +382,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
 
         <div className="mt-6 grid gap-4">
           {slides.map((slide, index) => (
-            <article key={slide.id} className="grid gap-4 rounded-2xl border border-black/5 bg-white p-5 md:grid-cols-[220px_1fr]">
+            <article key={slide.id} className="grid gap-4 rounded-2xl border border-white/5 bg-white/5 p-5 md:grid-cols-[220px_1fr]">
               <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-warm">
                 {slide.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -397,7 +397,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                   <input
                     value={slide.src}
                     onChange={(event) => updateSlide(index, { src: event.target.value })}
-                    className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                    className="mt-1 w-full rounded-xl border border-white/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
                     placeholder="https://… or /static/banner1.jpg"
                   />
                 </label>
@@ -406,7 +406,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                   <input
                     value={slide.alt}
                     onChange={(event) => updateSlide(index, { alt: event.target.value })}
-                    className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                    className="mt-1 w-full rounded-xl border border-white/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
                   />
                 </label>
                 <div className="flex flex-wrap items-end gap-3">
@@ -415,7 +415,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                     <input
                       value={slide.href}
                       onChange={(event) => updateSlide(index, { href: event.target.value })}
-                      className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                      className="mt-1 w-full rounded-xl border border-white/10 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
                       placeholder="#book"
                     />
                   </label>
@@ -423,7 +423,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                     type="button"
                     disabled={slides.length <= 1}
                     onClick={() => setSlides((current) => current.filter((_, i) => i !== index))}
-                    className="rounded-full border border-black/10 px-3 py-2 text-xs text-muted disabled:opacity-40"
+                    className="rounded-full border border-white/10 px-3 py-2 text-xs text-muted disabled:opacity-40"
                   >
                     Remove
                   </button>

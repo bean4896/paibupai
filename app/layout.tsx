@@ -55,7 +55,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${cabinet.variable} font-inter antialiased bg-white text-gray-800 tracking-tight`}>
+      <body className={`${inter.variable} ${cabinet.variable} font-inter antialiased bg-cream text-ink tracking-tight`}>
         <div className="flex flex-col min-h-screen overflow-hidden">
           <ClientLayout>{children}</ClientLayout>
         </div>

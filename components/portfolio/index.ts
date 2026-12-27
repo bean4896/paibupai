@@ -1,2 +1,6 @@
 export { default as PortfolioHero } from './PortfolioHero'
-export { default as WorkGallery } from './WorkGallery'
+export { default as NowFilming } from './NowFilming'
+export { default as FeaturedBrand } from './FeaturedBrand'
+export { default as ViralHits } from './ViralHits'
+export { default as PropertyHits } from './PropertyHits'
+export { default as ClientReviews } from './ClientReviews'

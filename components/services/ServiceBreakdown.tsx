@@ -27,13 +27,13 @@ export default function ServiceBreakdown() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="overflow-hidden rounded-2xl bg-coffee text-cream lg:col-span-5"
+            className="overflow-hidden rounded-2xl bg-coffee text-white lg:col-span-5"
           >
             <ServicePhoto {...photos.studio} tight className="aspect-[16/10] rounded-none" sizes="(min-width: 1152px) 480px, 100vw" />
             <div className="p-8 md:p-10">
               <p className="text-[11px] tracking-[0.22em] text-accent uppercase">Full-service</p>
               <h3 className="font-cabinet-grotesk mt-3 text-2xl font-bold">The content system</h3>
-              <p className="mt-3 text-sm leading-relaxed text-cream/65">
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
                 Strategy decides what to shoot. Production makes it. Operations turns it into presence — including 12
                 months of posting on a partnership.
               </p>
@@ -41,7 +41,7 @@ export default function ServiceBreakdown() {
                 {fullService.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/12 px-3 py-1.5 text-xs tracking-wide text-cream/80"
+                    className="rounded-full border border-white/12 px-3 py-1.5 text-xs tracking-wide text-white/80"
                   >
                     {item}
                   </span>
@@ -58,7 +58,7 @@ export default function ServiceBreakdown() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: index * 0.04 }}
-                className="overflow-hidden rounded-2xl border border-black/5 bg-white"
+                className="overflow-hidden rounded-2xl border border-white/5 bg-white/5"
               >
                 <ServicePhoto
                   {...photoGallery[index % photoGallery.length]}
