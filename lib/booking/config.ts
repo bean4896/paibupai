@@ -229,7 +229,7 @@ export function dateClosedReason(isoDate: string): 'past' | 'sunday' | 'holiday'
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'past'
   if (isoDate < earliestBookableDate()) return 'past'
   if (holidayName(isoDate)) return 'holiday'
-  if (isSunday(isoDate) && !usesNovemberSchedule(isoDate)) return 'sunday'
+  if (isSunday(isoDate)) return 'sunday'
   return null
 }
 
