@@ -30,10 +30,10 @@ function PropertyCard({
   return (
     <button
       type="button"
-      onMouseEnter={() => onHover(reel.id)}
+      onMouseEnter={() => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) onHover(reel.id)
+      }}
       onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(reel.id)}
-      onBlur={() => onHover(null)}
       onClick={() => onOpen(reel)}
       className="group w-full text-left"
       aria-label={`Play ${reel.theme}, ${reel.name}`}
@@ -82,8 +82,8 @@ export default function PropertyHits() {
               </p>
             </div>
             <h2
-              className="font-cabinet-grotesk max-w-[14ch] font-extrabold tracking-[-0.045em] text-white uppercase"
-              style={{ fontSize: 'clamp(40px, 7vw, 92px)', lineHeight: 0.86 }}
+              className="font-cabinet-grotesk max-w-[12ch] font-extrabold tracking-[-0.045em] text-white uppercase"
+              style={{ fontSize: 'clamp(32px, 7vw, 84px)', lineHeight: 0.9 }}
             >
               We shoot
               <br />
@@ -91,7 +91,8 @@ export default function PropertyHits() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-zinc-400 md:justify-self-end md:pb-2 md:text-right md:text-[15px]">
-            Agents, agencies and developers. Listings that move, and agents people actually remember.
+            Real estate agents, agencies and developers. We know the struggle — dedicated video teams and group packages
+            to help you start and grow.
           </p>
         </div>
 

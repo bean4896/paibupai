@@ -17,7 +17,7 @@ export default function Footer() {
                   alt="Paibupai Logo"
                   width={3553}
                   height={3547}
-                  className="h-[100px] w-auto transition duration-150 ease-in-out group-hover:opacity-80"
+                  className="h-14 w-auto object-contain transition duration-150 ease-in-out group-hover:opacity-80 md:h-[88px]"
                 />
               </Link>
             </div>

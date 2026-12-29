@@ -47,17 +47,16 @@ export default function WorkReelModal({
               <iframe
                 ref={iframeRef}
                 key={reel.youtubeId + reel.id}
-                src={origin ? youtubeEmbed(reel.youtubeId, origin) : undefined}
+                src={origin ? youtubeEmbed(reel.youtubeId, origin, { controls: true }) : undefined}
                 title={reel.title}
-                allow="autoplay; encrypted-media"
-                className="pointer-events-none absolute left-0 w-full max-w-none border-0"
-                style={{ height: '136%', top: '-10%' }}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                className="absolute inset-0 h-full w-full border-0"
               />
 
               <button
                 type="button"
                 onClick={toggle}
-                className="absolute inset-0 z-[1]"
+                className="absolute inset-x-0 top-12 bottom-16 z-[1] hidden md:block"
                 aria-label={playing ? `Pause ${reel.title}` : `Play ${reel.title}`}
               />
 

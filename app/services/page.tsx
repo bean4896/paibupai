@@ -1,27 +1,38 @@
 export const metadata = {
-  title: 'Services - Paibupai',
+  title: 'Our Service - Paibupai',
   description:
-    'Singapore content services: full-service or à la carte. Founder IP, social media management, signage, live streaming, academy, and industry-specific filming.',
+    'Singapore content strategy, video production and social media marketing. Strategy before shooting. 5 years in Singapore, 300+ businesses served.',
 }
 
+import HeroBanner from '@/components/hero-banner'
+import { TEAM_BANNER_ASPECT, teamBanners } from '@/data/team-photos'
 import {
-  FeaturedModules,
-  IndustriesGrid,
-  PricePlans,
-  ServiceBreakdown,
-  ServicesCta,
-  ServicesHero,
-} from '@/components/services'
+  AnnualPartnership,
+  FinalCta,
+  ServicesMatrix,
+  StrategyCore,
+  TailoredSolutions,
+  PartnerLogos,
+  WhyPaibupai,
+  Workflow,
+  VideoShowcase,
+} from '@/components/sections'
+import TeamClients from '@/components/services/TeamClients'
 
 export default function ServicesPage() {
   return (
     <>
-      <ServicesHero />
-      <ServiceBreakdown />
-      <FeaturedModules />
-      <IndustriesGrid />
-      <PricePlans />
-      <ServicesCta />
+      <HeroBanner banners={teamBanners} aspectClass={TEAM_BANNER_ASPECT} label="Our team with clients" />
+      <VideoShowcase />
+      <ServicesMatrix />
+      <PartnerLogos />
+      <StrategyCore />
+      <TailoredSolutions />
+      <Workflow />
+      <AnnualPartnership />
+      <TeamClients />
+      <WhyPaibupai />
+      <FinalCta />
     </>
   )
 }

@@ -51,7 +51,7 @@ export const propertyReels: PropertyReel[] = [
   },
   {
     id: 'irene-tan',
-    youtubeId: 'zMEHbyyH20E',
+    youtubeId: 'bFwtsyhRX4w',
     name: 'Irene Tan',
     theme: 'ERA property',
     agency: 'ERA',

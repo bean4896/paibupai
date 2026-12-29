@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function NowFilming() {
   return (
-    <section className="relative isolate min-h-[78vh] overflow-hidden md:min-h-[90vh]">
+    <section className="relative isolate min-h-[70vh] overflow-hidden md:min-h-[90vh]">
       <Image
         src="/singapore-marina-bay.jpg"
         alt="Marina Bay, Singapore"
@@ -13,34 +13,25 @@ export default function NowFilming() {
         className="object-cover object-[center_40%]"
       />
       <div className="absolute inset-0 bg-black/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/40" />
 
-      <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col px-5 py-10 sm:px-8 md:min-h-[90vh] md:py-14">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_#FF5722]" />
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/80 uppercase md:text-xs">
-              Now filming in
-            </p>
-          </div>
-          <p className="rounded-full border border-white/20 bg-black/35 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-white/80 uppercase backdrop-blur-sm md:px-4 md:text-[10px]">
-            Short-form. Filmed by Paibupai.
-          </p>
-        </div>
-
-        <div className="mt-16 md:mt-24 lg:mt-28">
-          <p className="font-cabinet-grotesk text-[28px] font-extrabold tracking-[0.22em] text-white uppercase md:text-4xl">
-            Paibupai
-          </p>
+      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-end px-5 py-8 sm:px-8 md:min-h-[90vh] md:py-14">
+        <div className="pb-4 md:pb-8">
+          <Image
+            src="/logo_paibupai.png"
+            alt="Paibupai"
+            width={200}
+            height={200}
+            className="h-14 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)] md:h-20"
+          />
           <h2
-            className="font-cabinet-grotesk mt-7 font-extrabold tracking-[-0.045em] text-white uppercase"
-            style={{ fontSize: 'clamp(32px, 5.4vw, 76px)', lineHeight: 0.9 }}
+            className="font-cabinet-grotesk mt-6 max-w-[14ch] font-extrabold tracking-[-0.045em] text-white uppercase"
+            style={{ fontSize: 'clamp(28px, 7vw, 72px)', lineHeight: 0.92 }}
           >
-            Singapore&apos;s all-women
+            Based in Singapore.
             <br />
-            <span className="text-accent">short-form team.</span>
+            <span className="text-accent">Always within reach.</span>
           </h2>
-          <p className="mt-5 text-sm text-white/70 md:text-[15px]">Marina Bay, Singapore.</p>
         </div>
       </div>
     </section>

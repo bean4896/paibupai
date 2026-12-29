@@ -48,16 +48,16 @@ export default function ClientReviews() {
             </div>
             <h2
               className="font-cabinet-grotesk font-extrabold tracking-[-0.045em] text-white uppercase"
-              style={{ fontSize: 'clamp(36px, 6vw, 84px)', lineHeight: 0.88 }}
+              style={{ fontSize: 'clamp(32px, 7vw, 84px)', lineHeight: 0.9 }}
             >
-              They sent it
+              Don&apos;t take
               <br />
-              <span className="text-accent">back.</span>
+              <span className="text-accent">our word.</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-zinc-400 md:justify-self-end md:pb-2 md:text-right md:text-[15px]">
-            Screenshots from clients after the film went out — the thank-yous, the view counts, the phones that would
-            not stop.
+            Directly from our clients&apos; social media dashboards. Real brands, real accounts, real numbers. Organic
+            reach, zero ad spend.
           </p>
         </div>
 

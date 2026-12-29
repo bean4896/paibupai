@@ -5,8 +5,9 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
-function homeHash(isHomePage: boolean, hash: string) {
-  return isHomePage ? hash : `/${hash}`
+function bookHref(pathname: string) {
+  if (pathname === '/' || pathname.startsWith('/services')) return '#book'
+  return '/#book'
 }
 
 const desktopNavLinkClass =
@@ -23,7 +24,7 @@ export default function Header() {
   const isHomePage = pathname === '/'
   const isServicesPage = pathname.startsWith('/services')
   const isAboutPage = pathname.startsWith('/about')
-  const isWorkPage = pathname.startsWith('/portfolio')
+  const isWorkPage = isHomePage || pathname.startsWith('/portfolio')
   const isBlogPage = pathname.startsWith('/blog')
   const stickyHeader = isHomePage || isServicesPage || isAboutPage || isWorkPage || isBlogPage
   const menuRef = useRef<HTMLDetailsElement>(null)
@@ -69,7 +70,7 @@ export default function Header() {
                 alt="Paibupai Logo"
                 width={3553}
                 height={3547}
-                className="h-12 w-auto transition duration-150 ease-in-out group-hover:opacity-80 md:h-[100px]"
+                className="h-9 w-auto max-w-[120px] object-contain transition duration-150 ease-in-out group-hover:opacity-80 md:h-16 md:max-w-none"
                 priority
               />
             </Link>
@@ -77,10 +78,16 @@ export default function Header() {
 
           <nav className="hidden items-center gap-4 sm:gap-6 md:flex md:gap-8">
             <Link
-              href="/portfolio"
+              href="/"
               className={`${desktopNavLinkClass} ${isWorkPage ? 'text-[#FF5722]' : ''}`}
             >
               Our Work
+            </Link>
+            <Link
+              href="/services"
+              className={`${desktopNavLinkClass} ${isServicesPage ? 'text-[#FF5722]' : ''}`}
+            >
+              Our Service
             </Link>
             <Link
               href="/about"
@@ -94,7 +101,7 @@ export default function Header() {
             >
               Blog
             </Link>
-            <a href={homeHash(isHomePage, '#book')} className={bookClass}>
+            <a href={bookHref(pathname)} className={bookClass}>
               <span className="h-1.5 w-1.5 rounded-full bg-white transition-transform duration-200 group-hover:scale-125" />
               Book Us
               <span aria-hidden="true" className="text-white transition-transform duration-200 group-hover:translate-x-0.5">
@@ -117,11 +124,18 @@ export default function Header() {
             <nav className="fixed top-16 right-0 left-0 z-30 border-b border-white/10 bg-[#050505]">
               <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8">
                 <Link
-                  href="/portfolio"
+                  href="/"
                   className={`${mobileNavLinkClass} ${isWorkPage ? 'text-[#FF5722]' : ''}`}
                   onClick={closeMenu}
                 >
                   Our Work
+                </Link>
+                <Link
+                  href="/services"
+                  className={`${mobileNavLinkClass} ${isServicesPage ? 'text-[#FF5722]' : ''}`}
+                  onClick={closeMenu}
+                >
+                  Our Service
                 </Link>
                 <Link
                   href="/about"
@@ -138,7 +152,7 @@ export default function Header() {
                   Blog
                 </Link>
                 <a
-                  href={homeHash(isHomePage, '#book')}
+                  href={bookHref(pathname)}
                   className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#FF5722] px-5 py-3 font-cabinet-grotesk text-[13px] font-bold tracking-[0.16em] text-white uppercase"
                   onClick={closeMenu}
                 >

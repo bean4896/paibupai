@@ -202,12 +202,12 @@ export function youtubeThumb(id: string, size: 'max' | 'hq' = 'max') {
 export function youtubeEmbed(
   id: string,
   origin = '',
-  options?: { mute?: boolean; loop?: boolean }
+  options?: { mute?: boolean; loop?: boolean; controls?: boolean }
 ) {
   const params = new URLSearchParams({
     autoplay: '1',
     mute: options?.mute ? '1' : '0',
-    controls: '0',
+    controls: options?.controls ? '1' : '0',
     rel: '0',
     modestbranding: '1',
     playsinline: '1',

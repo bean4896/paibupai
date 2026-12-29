@@ -29,13 +29,21 @@ function BannerMedia({ src, alt, priority }: { src: string; alt: string; priorit
   )
 }
 
-export default function HeroBanner({ banners = DEFAULT_BANNERS }: { banners?: BannerSlide[] }) {
+export default function HeroBanner({
+  banners = DEFAULT_BANNERS,
+  aspectClass = 'aspect-[16/9]',
+  label = 'Featured campaigns',
+}: {
+  banners?: BannerSlide[]
+  aspectClass?: string
+  label?: string
+}) {
   const slides = banners.length > 0 ? banners : DEFAULT_BANNERS
 
   return (
-    <section className="hero-banner w-full bg-cream" aria-label="Featured campaigns">
+    <section className="hero-banner w-full bg-cream" aria-label={label}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 md:pt-8">
-        <div className="overflow-hidden rounded-2xl">
+        <div className="overflow-hidden rounded-2xl bg-black">
           <Swiper
             modules={[Autoplay, Pagination, Keyboard, A11y]}
             loop={slides.length > 1}
@@ -53,7 +61,7 @@ export default function HeroBanner({ banners = DEFAULT_BANNERS }: { banners?: Ba
           >
             {slides.map((banner, index) => (
               <SwiperSlide key={`${banner.id}-${banner.src}`}>
-                <a href={banner.href || '#book'} className="relative block aspect-[16/9] w-full">
+                <a href={banner.href || '#book'} className={`relative block w-full ${aspectClass}`}>
                   <BannerMedia src={banner.src} alt={banner.alt} priority={index === 0} />
                 </a>
               </SwiperSlide>

@@ -8,11 +8,16 @@ export default function FinalCta() {
     <section className="scroll-mt-28 bg-cream py-20 md:py-28" id="book">
       <Container>
         <Reveal>
-          <h2 className="font-cabinet-grotesk max-w-4xl text-3xl font-extrabold tracking-tight text-ink md:text-5xl">
-            YOUR BUSINESS DESERVES TO BE SEEN.
+          <h2
+            className="font-cabinet-grotesk max-w-[12ch] font-extrabold tracking-[-0.045em] text-ink uppercase"
+            style={{ fontSize: 'clamp(32px, 7vw, 64px)', lineHeight: 0.9 }}
+          >
+            Your competitors
+            <br />
+            <span className="text-accent">are already filming.</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-            Your product deserves to be seen. Your service deserves to be understood. Your brand deserves to be remembered.
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+            Book a time. We&apos;ll tell you what to shoot.
           </p>
         </Reveal>
 
