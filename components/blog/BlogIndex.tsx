@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import Reveal, { Container } from '@/components/sections/Reveal'
 import ServicesCta from '@/components/services/ServicesCta'
@@ -33,34 +32,22 @@ export default function BlogIndex() {
         <section className="bg-cream pb-16 md:pb-24">
           <Container>
             <Reveal>
-              <Link href={`/blog/${featured.slug}`} className="group grid items-stretch gap-8 lg:grid-cols-12">
-                <div className="relative aspect-[16/10] overflow-hidden bg-warm lg:col-span-7">
-                  <Image
-                    src={featured.cover.src}
-                    alt={featured.cover.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-col justify-center lg:col-span-5">
-                  <p className="text-[11px] tracking-[0.18em] text-accent uppercase">
-                    {featured.category}
-                    <span className="mx-2 text-white/20">/</span>
-                    <span className="text-muted">{formatBlogDate(featured.date)}</span>
-                  </p>
-                  <h2 className="font-cabinet-grotesk mt-3 text-3xl font-extrabold tracking-tight text-ink transition group-hover:text-accent md:text-4xl">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-muted">{featured.excerpt}</p>
-                  <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
-                    Read article
-                    <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
-                      →
-                    </span>
-                  </p>
-                </div>
+              <Link href={`/blog/${featured.slug}`} className="group block max-w-3xl">
+                <p className="text-[11px] tracking-[0.18em] text-accent uppercase">
+                  {featured.category}
+                  <span className="mx-2 text-white/20">/</span>
+                  <span className="text-muted">{formatBlogDate(featured.date)}</span>
+                </p>
+                <h2 className="font-cabinet-grotesk mt-3 text-3xl font-extrabold tracking-tight text-ink transition group-hover:text-accent md:text-4xl">
+                  {featured.title}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted">{featured.excerpt}</p>
+                <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
+                  Read article
+                  <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </p>
               </Link>
             </Reveal>
 

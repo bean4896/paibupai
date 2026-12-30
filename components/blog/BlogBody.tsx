@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import type { BlogBlock } from '@/data/blog'
 
 function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
@@ -90,23 +89,7 @@ export default function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
           )
         }
         if (block.type === 'image') {
-          const contain = block.fit === 'contain'
-          return (
-            <figure key={i} className="my-10">
-              <div className={`relative overflow-hidden bg-warm ${contain ? 'aspect-[2/1] p-4 md:p-8' : 'aspect-[16/9]'}`}>
-                <Image
-                  src={block.src}
-                  alt={block.alt}
-                  fill
-                  sizes="(min-width: 768px) 720px, 100vw"
-                  className={contain ? 'object-contain' : 'object-cover'}
-                />
-              </div>
-              {block.caption ? (
-                <figcaption className="mt-3 text-xs leading-relaxed text-muted/80">{block.caption}</figcaption>
-              ) : null}
-            </figure>
-          )
+          return null
         }
         return <Table key={i} headers={block.headers} rows={block.rows} />
       })}

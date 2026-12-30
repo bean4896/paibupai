@@ -26,10 +26,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: post.metaDescription,
       type: 'article',
       publishedTime: post.date,
-      images: [{ url: post.cover.src, alt: post.cover.alt }],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: 'summary',
       title: post.title,
       description: post.metaDescription,
     },

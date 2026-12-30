@@ -76,6 +76,7 @@ export default function Header() {
             </Link>
           </div>
 
+          <div className="flex items-center gap-2 sm:gap-3">
           <nav className="hidden items-center gap-4 sm:gap-6 md:flex md:gap-8">
             <Link
               href="/"
@@ -109,6 +110,18 @@ export default function Header() {
               </span>
             </a>
           </nav>
+
+          <a
+            href={bookHref(pathname)}
+            className={`${bookClass} px-3 py-2 text-[11px] md:hidden`}
+            onClick={closeMenu}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            Book Us
+            <span aria-hidden="true" className="text-white">
+              →
+            </span>
+          </a>
 
           <details ref={menuRef} className="group relative z-40 shrink-0 md:hidden">
             <summary
@@ -165,6 +178,7 @@ export default function Header() {
               </div>
             </nav>
           </details>
+          </div>
         </div>
       </div>
     </header>

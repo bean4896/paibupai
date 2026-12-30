@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/sections/Reveal'
 import ServicesCta from '@/components/services/ServicesCta'
@@ -39,22 +38,6 @@ export default function BlogArticle({
               {post.readTime} read
             </p>
           </div>
-
-          <figure className="mx-auto mt-10 max-w-5xl">
-            <div className="relative aspect-[16/9] overflow-hidden bg-warm">
-              <Image
-                src={post.cover.src}
-                alt={post.cover.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 960px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            {post.cover.caption ? (
-              <figcaption className="mt-3 text-xs leading-relaxed text-muted/80">{post.cover.caption}</figcaption>
-            ) : null}
-          </figure>
 
           <div className="mx-auto max-w-3xl">
             <BlogBody blocks={post.body} />

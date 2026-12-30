@@ -43,13 +43,6 @@ function ReelCard({ reel, onOpen }: { reel: WorkReel; onOpen: (reel: WorkReel) =
     >
       <Thumb reel={reel} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-black shadow-lg transition group-hover:scale-110">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-      </div>
       <div className="absolute right-2 bottom-2 left-2">
         <div className="truncate text-xs font-bold text-white drop-shadow">{reel.views ?? reel.title}</div>
         <div className="truncate text-[9px] tracking-wide text-zinc-400 uppercase">{reel.client}</div>

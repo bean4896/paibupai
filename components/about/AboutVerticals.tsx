@@ -103,12 +103,12 @@ export default function AboutVerticals() {
               <p className="font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase">The work · By industry</p>
             </div>
             <h2
-              className="font-cabinet-grotesk max-w-[14ch] font-extrabold tracking-[-0.045em] text-white uppercase"
+              className="font-cabinet-grotesk max-w-[12ch] font-extrabold tracking-[-0.045em] text-white uppercase"
               style={{ fontSize: 'clamp(36px, 6vw, 84px)', lineHeight: 0.88 }}
             >
-              What we
+              Your competitors
               <br />
-              <span className="text-accent">actually shoot.</span>
+              <span className="text-accent">are already filming.</span>
             </h2>
           </Reveal>
         </div>

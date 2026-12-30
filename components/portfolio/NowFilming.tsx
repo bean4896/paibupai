@@ -15,7 +15,7 @@ export default function NowFilming() {
       <div className="absolute inset-0 bg-black/35" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/40" />
 
-      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-end px-5 py-8 sm:px-8 md:min-h-[90vh] md:py-14">
+      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-start px-5 pt-8 pb-8 sm:px-8 md:min-h-[90vh] md:justify-end md:pt-14 md:pb-14">
         <div className="pb-4 md:pb-8">
           <Image
             src="/logo_paibupai.png"
