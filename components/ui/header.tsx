@@ -62,7 +62,7 @@ export default function Header() {
       }
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-16 items-center justify-between md:h-28 md:py-4">
+        <div className="flex h-20 items-center justify-between md:h-28 md:py-4">
           <div className="mr-4 shrink-0">
             <Link className="group block" href="/" aria-label="Paibupai" onClick={closeMenu}>
               <Image
@@ -70,7 +70,7 @@ export default function Header() {
                 alt="Paibupai Logo"
                 width={3553}
                 height={3547}
-                className="h-9 w-auto max-w-[120px] object-contain transition duration-150 ease-in-out group-hover:opacity-80 md:h-16 md:max-w-none"
+                className="h-14 w-auto max-w-[168px] object-contain transition duration-150 ease-in-out group-hover:opacity-80 sm:h-16 sm:max-w-[200px] md:h-16 md:max-w-none"
                 priority
               />
             </Link>
@@ -133,8 +133,8 @@ export default function Header() {
               <span className="absolute h-[1.5px] w-5 bg-white transition duration-200 translate-y-1.5 group-open:translate-y-0 group-open:-rotate-45" />
             </summary>
 
-            <div className="fixed top-16 right-0 bottom-0 left-0 z-20 bg-black/50" onClick={closeMenu} />
-            <nav className="fixed top-16 right-0 left-0 z-30 border-b border-white/10 bg-[#050505]">
+            <div className="fixed top-20 right-0 bottom-0 left-0 z-20 bg-black/50" onClick={closeMenu} />
+            <nav className="fixed top-20 right-0 left-0 z-30 border-b border-white/10 bg-[#050505]">
               <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8">
                 <Link
                   href="/"

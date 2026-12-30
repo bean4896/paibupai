@@ -92,34 +92,22 @@ export default function PortfolioHero() {
       />
 
       <div className="relative mx-auto mb-8 max-w-7xl px-5 sm:px-8 md:mb-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-          <div className="min-w-0">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_#FF5722]" />
-              <span className="font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase">Our work</span>
-            </div>
-            <h1
-              className="font-cabinet-grotesk max-w-[12ch] font-bold tracking-[-0.045em] text-white uppercase"
-              style={{ fontSize: 'clamp(34px, 9vw, 108px)', lineHeight: 0.9 }}
-            >
-              Start before.
-              <br />
-              You&apos;re <span className="text-accent">great.</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 md:mt-7 md:text-lg">
-              F&amp;B, supermarkets, retail, real estate, interior design, automotive, manufacturing, TCM, education,
-              professional services and founder branding. Tap any video below to explore our work.
-            </p>
-          </div>
-          <a
-            href="#book"
-            className="inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 font-cabinet-grotesk text-sm font-bold tracking-[0.16em] text-white uppercase shadow-[0_0_28px_rgba(255,87,34,0.4)] transition hover:bg-[#ff6a3c] md:px-8 md:py-4 md:text-base"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            Book Us
-            <span aria-hidden="true">→</span>
-          </a>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_#FF5722]" />
+          <span className="font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase">Our work</span>
         </div>
+        <h1
+          className="font-cabinet-grotesk max-w-[12ch] font-bold tracking-[-0.045em] text-white uppercase"
+          style={{ fontSize: 'clamp(34px, 9vw, 108px)', lineHeight: 0.9 }}
+        >
+          Start before.
+          <br />
+          You&apos;re <span className="text-accent">great.</span>
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 md:mt-7 md:text-lg">
+          F&amp;B, supermarkets, retail, real estate, interior design, automotive, manufacturing, TCM, education,
+          professional services and founder branding. Tap any video below to explore our work.
+        </p>
       </div>
 
       <div className="relative space-y-3 md:space-y-4">
