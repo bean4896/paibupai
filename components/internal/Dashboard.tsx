@@ -313,7 +313,7 @@ export default function Dashboard({ banners, bookings, bannerStorage, bookingSto
                   <th className="px-4 py-3 font-medium">Phone</th>
                   <th className="px-4 py-3 font-medium">Client</th>
                   <th className="px-4 py-3 font-medium">Business</th>
-                  <th className="px-4 py-3 font-medium">Service</th>
+                  <th className="px-4 py-3 font-medium">Address</th>
                   <th className="px-4 py-3 font-medium">Remark</th>
                   <th className="px-4 py-3 font-medium">Submitted</th>
                   <th className="px-4 py-3 font-medium" />

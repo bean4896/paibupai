@@ -18,6 +18,13 @@ export const viralHits: ViralHit[] = [
     views: '2.86M',
   },
   {
+    id: 'cheng-ji',
+    youtubeId: 'CBgkTBCMpzw',
+    name: 'Cheng Ji',
+    theme: 'The old flavour',
+    views: '780K',
+  },
+  {
     id: 'charcoal-roasted',
     youtubeId: 'JUYs4zZpebk',
     name: 'Charcoal Roasted Delights',
@@ -35,9 +42,16 @@ export const viralHits: ViralHit[] = [
   {
     id: 'khl-team',
     youtubeId: '0nVbfZ88kmw',
-    name: 'KHL Printing',
-    theme: 'Manufacturing',
-    views: '3.5M',
+    name: 'KHL',
+    theme: 'Team film',
+    views: '350K',
+  },
+  {
+    id: 'myseat',
+    youtubeId: 'uwOwj1N3d9w',
+    name: 'Myseat',
+    theme: 'Solid wood furniture',
+    views: '240K',
   },
   {
     id: 'skylink-byd',
@@ -45,5 +59,26 @@ export const viralHits: ViralHit[] = [
     name: 'Skylink',
     theme: 'Automotive',
     views: '160K',
+  },
+  {
+    id: 'swee-heng',
+    youtubeId: '_fpd7ghiZ6Q',
+    name: 'Swee Heng',
+    theme: 'Founder IP',
+    views: '300K',
+  },
+  {
+    id: 'hua-xia-tcm',
+    youtubeId: 'D8ocSrAaeEM',
+    name: 'Hua Xia TCM',
+    theme: 'Founder IP',
+    views: '260K',
+  },
+  {
+    id: 'o2omni',
+    youtubeId: 'pCWBJSDZHFE',
+    name: 'O2Omni',
+    theme: "How many oxygen chambers at Director Lim's?",
+    views: '168K',
   },
 ]

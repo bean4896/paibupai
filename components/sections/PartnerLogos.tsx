@@ -1,8 +1,8 @@
 import { partnerLogos, type PartnerLogo } from '@/data/partner-logos'
 
-const TILE_H = 56
-const MIN_W = 72
-const MAX_W = 200
+const TILE_H = 36
+const MIN_W = 48
+const MAX_W = 110
 
 function tileWidth(logo: PartnerLogo) {
   const aspect = logo.width / logo.height
@@ -45,7 +45,7 @@ function LogoTile({ logo }: { logo: PartnerLogo }) {
         height={logo.height}
         loading="eager"
         decoding="async"
-        className={plate ? 'h-full w-full object-cover' : 'h-[50px] w-auto max-w-[92%] object-contain'}
+        className={plate ? 'h-full w-full object-cover' : 'h-[30px] w-auto max-w-[92%] object-contain'}
       />
     </div>
   )
@@ -65,7 +65,7 @@ function MarqueeRow({
   return (
     <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
       <div
-        className={`flex w-max items-center gap-10 md:gap-12 ${
+        className={`flex w-max items-center gap-5 md:gap-7 ${
           reverse ? 'animate-partner-marquee-reverse' : 'animate-partner-marquee'
         } group-hover:[animation-play-state:paused]`}
         style={{ animationDuration: duration }}
@@ -83,7 +83,7 @@ export default function PartnerLogos() {
 
   return (
     <section className="bg-warm pb-20 md:pb-28" aria-label="Brands we work with">
-      <div className="group space-y-7">
+      <div className="group space-y-4">
         <MarqueeRow logos={rowOne} duration="48s" />
         <MarqueeRow logos={rowTwo} duration="62s" reverse />
         <MarqueeRow logos={rowThree} duration="55s" />

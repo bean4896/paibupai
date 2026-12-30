@@ -45,12 +45,11 @@ export function slotLabel(id: string) {
 export const CUSTOMER_TYPES = ['new', 'existing'] as const
 export type CustomerType = (typeof CUSTOMER_TYPES)[number]
 
-export const CUSTOMER_PREFIXES = ['P', 'IP'] as const
+export const CUSTOMER_PREFIXES = ['P'] as const
 export type CustomerPrefix = (typeof CUSTOMER_PREFIXES)[number]
 
 export const CUSTOMER_CODE_MAX: Record<CustomerPrefix, number> = {
   P: 500,
-  IP: 200,
 }
 
 export function isCustomerType(value: string): value is CustomerType {
@@ -70,9 +69,9 @@ export function formatCustomerCode(prefix: CustomerPrefix, rawNumber: string | n
 
 export function parseCustomerCode(raw: string): string | null {
   const value = raw.trim().toUpperCase().replace(/[\s-]/g, '')
-  const match = value.match(/^(IP|P)(\d{1,3})$/)
+  const match = value.match(/^P(\d{1,3})$/)
   if (!match) return null
-  return formatCustomerCode(match[1] as CustomerPrefix, match[2])
+  return formatCustomerCode('P', match[1])
 }
 
 export function getSlot(id: SlotId) {

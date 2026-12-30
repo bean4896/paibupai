@@ -31,7 +31,7 @@ export function bookingWhatsAppMessage(input: BookingWhatsAppPayload) {
     `Phone / WhatsApp: ${input.phone}`,
     `Customer: ${customer}`,
     `Business type: ${input.businessType}`,
-    `Service interest: ${input.serviceInterest}`,
+    `Shooting address: ${input.serviceInterest}`,
     `Preferred date: ${input.dateLabel}`,
     `Appointment slot: ${input.slot}`,
     `Remark: ${input.remark.trim() || '—'}`,

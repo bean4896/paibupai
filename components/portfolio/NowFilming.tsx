@@ -4,13 +4,13 @@ export default function NowFilming() {
   return (
     <section className="relative isolate min-h-[70vh] overflow-hidden md:min-h-[90vh]">
       <Image
-        src="/singapore-marina-bay.jpg"
+        src="/sgbg.png"
         alt="Marina Bay, Singapore"
         fill
         priority
         sizes="100vw"
         quality={90}
-        className="object-cover object-[center_40%]"
+        className="object-cover object-[center_70%]"
       />
       <div className="absolute inset-0 bg-black/35" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/40" />

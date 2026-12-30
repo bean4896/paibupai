@@ -4,7 +4,7 @@ import Reveal, { Container } from './Reveal'
 
 export default function WhoWeWorkWith() {
   return (
-    <section className="scroll-mt-28 bg-cream py-16 md:py-28" id="clients">
+    <section className="scroll-mt-28 bg-cream pt-16 pb-24 md:pt-28 md:pb-36" id="clients">
       <Container>
         <Reveal>
           <h2
@@ -21,7 +21,8 @@ export default function WhoWeWorkWith() {
           </p>
           <p className="mt-8 font-cabinet-grotesk text-xl font-extrabold tracking-tight text-white uppercase md:text-3xl">
             Need short videos?
-            <span className="text-accent"> We&apos;ve got you covered.</span>
+            <br />
+            <span className="text-accent">We&apos;ve got you covered.</span>
           </p>
         </Reveal>
       </Container>

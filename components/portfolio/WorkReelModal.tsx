@@ -1,12 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
-import { youtubeEmbed, youtubeThumb, type WorkReel } from '@/data/work-reels'
-
-function sendCommand(iframe: HTMLIFrameElement | null, func: string) {
-  iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*')
-}
+import { youtubeEmbed, type WorkReel } from '@/data/work-reels'
 
 export default function WorkReelModal({
   reel,
@@ -15,68 +10,23 @@ export default function WorkReelModal({
   reel: WorkReel | null
   onClose: () => void
 }) {
-  const iframeRef = useRef<HTMLIFrameElement>(null)
-  const [playing, setPlaying] = useState(true)
-  const [origin, setOrigin] = useState('')
-
-  useEffect(() => {
-    setOrigin(window.location.origin)
-  }, [])
-
-  useEffect(() => {
-    setPlaying(true)
-  }, [reel?.id])
-
-  const toggle = () => {
-    if (playing) {
-      sendCommand(iframeRef.current, 'pauseVideo')
-      setPlaying(false)
-    } else {
-      sendCommand(iframeRef.current, 'playVideo')
-      setPlaying(true)
-    }
-  }
+  const origin = typeof window !== 'undefined' ? window.location.origin : ''
 
   return (
     <Dialog open={Boolean(reel)} onClose={onClose} className="relative z-50">
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" aria-hidden="true" />
       <div className="fixed inset-0 grid place-items-center p-4">
         <DialogPanel className="relative aspect-[9/16] h-[min(88vh,760px)] max-h-[88vh] max-w-[min(100%,420px)] overflow-hidden rounded-2xl border border-white/10 bg-black text-white">
-          {reel ? (
+          {reel && origin ? (
             <>
               <iframe
-                ref={iframeRef}
                 key={reel.youtubeId + reel.id}
-                src={origin ? youtubeEmbed(reel.youtubeId, origin, { controls: true }) : undefined}
+                src={youtubeEmbed(reel.youtubeId, origin, { controls: true })}
                 title={reel.title}
-                allow="autoplay; encrypted-media; picture-in-picture"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
                 className="absolute inset-0 h-full w-full border-0"
               />
-
-              <button
-                type="button"
-                onClick={toggle}
-                className="absolute inset-x-0 top-12 bottom-16 z-[1] hidden md:block"
-                aria-label={playing ? `Pause ${reel.title}` : `Play ${reel.title}`}
-              />
-
-              {!playing ? (
-                <div className="pointer-events-none absolute inset-0 z-[2] bg-black">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={youtubeThumb(reel.youtubeId)}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid h-14 w-14 place-items-center rounded-full bg-white/95 text-black">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                  </span>
-                </div>
-              ) : null}
 
               <button
                 type="button"

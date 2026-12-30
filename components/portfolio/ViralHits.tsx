@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { youtubeEmbed, youtubeThumb, type WorkReel } from '@/data/work-reels'
+import { useState } from 'react'
+import { youtubeThumb, type WorkReel } from '@/data/work-reels'
 import { viralHits, type ViralHit } from '@/data/viral-hits'
 import WorkReelModal from './WorkReelModal'
 
@@ -17,46 +16,16 @@ function asWorkReel(reel: ViralHit): WorkReel {
   }
 }
 
-function HoverFilm({ reel, origin }: { reel: ViralHit; origin: string }) {
+function PlayGlyph({ className }: { className?: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="pointer-events-none absolute top-1/2 left-1/2 z-20 hidden w-[min(42vw,240px)] -translate-x-1/2 -translate-y-1/2 md:block"
-    >
-      <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-black shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/15">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={youtubeThumb(reel.youtubeId)}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          onError={(event) => {
-            event.currentTarget.src = youtubeThumb(reel.youtubeId, 'hq')
-          }}
-        />
-        {origin ? (
-          <iframe
-            src={youtubeEmbed(reel.youtubeId, origin, { mute: true, loop: true })}
-            title={reel.name}
-            allow="autoplay; encrypted-media"
-            className="absolute inset-0 h-full w-full border-0"
-          />
-        ) : null}
-      </div>
-    </motion.div>
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
   )
 }
 
 export default function ViralHits() {
-  const [activeId, setActiveId] = useState<string | null>(null)
   const [open, setOpen] = useState<ViralHit | null>(null)
-  const [origin, setOrigin] = useState('')
-
-  useEffect(() => {
-    setOrigin(window.location.origin)
-  }, [])
 
   return (
     <section className="bg-cream py-16 md:py-28">
@@ -86,47 +55,67 @@ export default function ViralHits() {
           </p>
         </div>
 
-        <ol className="mt-10 border-t border-white/10 md:mt-16">
-          {viralHits.map((reel) => {
-            const isActive = activeId === reel.id
-            const dimmed = activeId !== null && !isActive
-            return (
-              <li
-                key={reel.id}
-                className="relative"
-                onMouseEnter={() => setActiveId(reel.id)}
-                onMouseLeave={() => setActiveId(null)}
+        <p className="mt-8 flex items-center gap-2 text-xs tracking-[0.16em] text-zinc-500 uppercase md:mt-12">
+          <span className="grid h-6 w-6 place-items-center rounded-full bg-accent text-white">
+            <PlayGlyph className="h-3 w-3" />
+          </span>
+          Tap a brand to watch the film
+        </p>
+
+        <ol className="mt-4 border-t border-white/10 md:mt-6">
+          {viralHits.map((reel) => (
+            <li key={reel.id}>
+              <button
+                type="button"
+                onClick={() => setOpen(reel)}
+                className="group flex w-full cursor-pointer items-center gap-3 border-b border-white/10 py-5 text-left transition duration-300 hover:bg-white/[0.03] md:gap-6 md:py-8"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpen(reel)}
-                  className={`flex w-full items-center gap-3 border-b border-white/10 py-5 text-left transition duration-300 md:gap-8 md:py-9 ${
-                    dimmed ? 'opacity-25' : 'opacity-100'
-                  }`}
+                <span
+                  className="relative hidden shrink-0 overflow-hidden rounded-lg bg-black sm:block"
+                  style={{ width: 52, aspectRatio: '9 / 16' }}
                 >
-                  <span className="min-w-0 flex-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={youtubeThumb(reel.youtubeId, 'hq')}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={(event) => {
+                      event.currentTarget.src = youtubeThumb(reel.youtubeId, 'mq')
+                    }}
+                  />
+                  <span className="absolute inset-0 grid place-items-center bg-black/25">
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-white/95 text-black">
+                      <PlayGlyph className="h-3 w-3" />
+                    </span>
+                  </span>
+                </span>
+
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2 md:gap-3">
                     <span className="font-cabinet-grotesk block text-[17px] font-extrabold tracking-tight text-white uppercase sm:text-2xl md:text-4xl lg:text-5xl">
                       {reel.name}
                     </span>
-                    <span className="mt-1 block text-xs text-zinc-500 md:text-sm">{reel.theme}</span>
-                    {reel.disclaimer ? (
-                      <span className="mt-2 block max-w-xl text-[10px] leading-relaxed text-zinc-600 md:text-[11px]">
-                        {reel.disclaimer}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="font-cabinet-grotesk block text-[17px] font-extrabold tracking-tight text-accent uppercase sm:text-2xl md:text-4xl lg:text-5xl">
-                      {reel.views}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase md:text-[11px]">
+                      <PlayGlyph className="h-2.5 w-2.5" />
+                      Watch
                     </span>
-                    <span className="mt-0.5 block text-[10px] tracking-[0.16em] text-zinc-500 uppercase">views</span>
                   </span>
-                </button>
-
-                <AnimatePresence>{isActive ? <HoverFilm reel={reel} origin={origin} /> : null}</AnimatePresence>
-              </li>
-            )
-          })}
+                  <span className="mt-1 block text-xs text-zinc-500 md:text-sm">{reel.theme}</span>
+                  {reel.disclaimer ? (
+                    <span className="mt-2 block max-w-xl text-[10px] leading-relaxed text-zinc-600 md:text-[11px]">
+                      {reel.disclaimer}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="font-cabinet-grotesk block text-[17px] font-extrabold tracking-tight text-accent uppercase sm:text-2xl md:text-4xl lg:text-5xl">
+                    {reel.views}
+                  </span>
+                  <span className="mt-0.5 block text-[10px] tracking-[0.16em] text-zinc-500 uppercase">views</span>
+                </span>
+              </button>
+            </li>
+          ))}
         </ol>
       </div>
 

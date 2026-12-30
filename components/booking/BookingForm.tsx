@@ -9,7 +9,6 @@ import {
   dateClosedReason,
   holidayName,
   parseSingaporeDate,
-  type CustomerPrefix,
   type CustomerType,
   type SlotId,
 } from '@/lib/booking/config'
@@ -26,15 +25,6 @@ const businessTypes = [
   'Manufacturing',
   'Other',
 ]
-const serviceInterests = [
-  'Content Strategy & Studio',
-  'Social Media Marketing',
-  'Live Streaming',
-  'Signage / Offline',
-  'Academy / Training',
-  '12-Month Partnership',
-]
-
 const fieldClass =
   'w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/50 hover:border-white/30 focus:border-accent focus:ring-2 focus:ring-accent/15'
 const selectClass =
@@ -79,7 +69,6 @@ export default function BookingForm() {
   const [date, setDate] = useState('')
   const [slotId, setSlotId] = useState<SlotId | ''>('')
   const [customerType, setCustomerType] = useState<CustomerType>('new')
-  const [codePrefix, setCodePrefix] = useState<CustomerPrefix>('P')
   const [codeNumber, setCodeNumber] = useState('')
   const [slots, setSlots] = useState<SlotState[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
@@ -139,7 +128,7 @@ export default function BookingForm() {
     }
   }, [date])
 
-  const formattedCode = customerType === 'existing' ? formatCustomerCode(codePrefix, codeNumber) : null
+  const formattedCode = customerType === 'existing' ? formatCustomerCode('P', codeNumber) : null
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -153,9 +142,9 @@ export default function BookingForm() {
     }
 
     const customerCode =
-      customerType === 'existing' ? formatCustomerCode(codePrefix, codeNumber) : ''
+      customerType === 'existing' ? formatCustomerCode('P', codeNumber) : ''
     if (customerType === 'existing' && !customerCode) {
-      setError('Enter a valid client code: P001–P500 or IP001–IP200.')
+      setError('Enter a valid client code: P001–P500.')
       return
     }
 
@@ -207,7 +196,6 @@ export default function BookingForm() {
       setSlotId('')
       setSlots([])
       setCustomerType('new')
-      setCodePrefix('P')
       setCodeNumber('')
     } catch {
       setError('Could not submit the booking. Please try again.')
@@ -277,24 +265,9 @@ export default function BookingForm() {
             Client code
           </label>
           <div className="flex overflow-hidden rounded-xl border border-white/20 bg-white/10 transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
-            <div className="flex border-r border-accent/30">
-              {(['P', 'IP'] as const).map((prefix) => {
-                const selected = codePrefix === prefix
-                return (
-                  <button
-                    key={prefix}
-                    type="button"
-                    onClick={() => setCodePrefix(prefix)}
-                    className={`min-w-14 px-4 py-3 text-sm font-semibold transition ${
-                      selected ? 'bg-accent text-white' : 'text-muted hover:bg-warm hover:text-ink'
-                    }`}
-                    aria-pressed={selected}
-                  >
-                    {prefix}
-                  </button>
-                )
-              })}
-            </div>
+            <span className="flex min-w-14 items-center justify-center border-r border-accent/30 bg-accent px-4 py-3 text-sm font-semibold text-white">
+              P
+            </span>
             <input
               id="cta-client-code"
               inputMode="numeric"
@@ -332,18 +305,17 @@ export default function BookingForm() {
         </div>
         <div>
           <label htmlFor="cta-service" className={labelClass}>
-            Service Interest
+            Shooting address
           </label>
-          <select id="cta-service" name="serviceInterest" required className={selectClass} defaultValue="">
-            <option value="" disabled>
-              Select
-            </option>
-            {serviceInterests.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+          <input
+            id="cta-service"
+            name="serviceInterest"
+            type="text"
+            required
+            maxLength={200}
+            placeholder="Studio, shop, or shoot location"
+            className={fieldClass}
+          />
         </div>
       </div>
 

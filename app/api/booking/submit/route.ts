@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
   if (customerType === 'existing' && !customerCode) {
     return NextResponse.json(
-      { error: 'Enter a valid client code: P001–P500 or IP001–IP200.' },
+      { error: 'Enter a valid client code: P001–P500.' },
       { status: 400 },
     )
   }

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { Dialog, DialogPanel } from '@headlessui/react'
-import { reviewChats, reviewStats, type ReviewShot } from '@/data/reviews'
+import { reviewShots, type ReviewShot } from '@/data/reviews'
 
 function ShotButton({
   shot,
@@ -61,26 +61,14 @@ export default function ClientReviews() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-3 gap-3 sm:gap-4 md:mt-16 md:gap-5">
-          {reviewStats.map((shot) => (
+        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:mt-16 md:gap-5">
+          {reviewShots.map((shot) => (
             <ShotButton
               key={shot.src}
               shot={shot}
-              sizes="(min-width: 1440px) 420px, 33vw"
+              sizes="(min-width: 1280px) 640px, (min-width: 640px) 50vw, 100vw"
               onOpen={setOpen}
             />
-          ))}
-        </div>
-
-        <div className="mt-4 columns-2 gap-3 sm:mt-5 sm:gap-4 md:columns-3 lg:columns-4 xl:columns-5">
-          {reviewChats.map((shot) => (
-            <div key={shot.src} className="mb-3 break-inside-avoid sm:mb-4">
-              <ShotButton
-                shot={shot}
-                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                onOpen={setOpen}
-              />
-            </div>
           ))}
         </div>
       </div>

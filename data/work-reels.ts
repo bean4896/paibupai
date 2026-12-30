@@ -193,10 +193,10 @@ export const workReels: WorkReel[] = [
   },
 ]
 
-export function youtubeThumb(id: string, size: 'max' | 'hq' = 'max') {
-  return size === 'hq'
-    ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-    : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+export function youtubeThumb(id: string, size: 'max' | 'hq' | 'mq' = 'hq') {
+  if (size === 'max') return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+  if (size === 'mq') return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 }
 
 export function youtubeEmbed(
@@ -212,8 +212,8 @@ export function youtubeEmbed(
     modestbranding: '1',
     playsinline: '1',
     iv_load_policy: '3',
-    fs: '0',
-    disablekb: '1',
+    fs: options?.controls ? '1' : '0',
+    disablekb: options?.controls ? '0' : '1',
     enablejsapi: '1',
     cc_load_policy: '0',
   })
